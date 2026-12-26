@@ -4,7 +4,7 @@ Client-only Fabric mod for Minecraft Java Edition. Copy **one** `BLS-<version>.j
 
 ## How it works
 
-- BLS replies to a server query on `bypassloadingscreen:present` with an empty message so HaggaMobs can skip its installation reminder.
+- BLS replies to a server query on `bypassloadingscreen:present` with an empty message so HaggaMobs can skip its installation reminder. BLS also reports when it is older than the release version queried by HaggaMobs.
 
 - The server offers the pack. Minecraft handles permission, downloads, verification and cache storage. BLS leaves those steps intact.
 - After a successful load of one or more server packs with valid SHA-1 hashes, BLS keeps the ordered stack active at the multiplayer menu. This can leave the server's fonts, sounds and textures visible there. Reconnecting to the same server address can reuse it when the order, UUIDs, SHA-1 hashes and Minecraft cache paths all match. The server still receives the success response.
@@ -65,4 +65,4 @@ Before public release, test joining, accepting, leaving, reconnecting, changing 
 
 Pushes to `main` build and test BLS without publishing a release. The Minecraft version stays in the filename and compatibility metadata. The mod version comes from `MOD_VERSION` in `build.py`.
 
-Only publish when explicitly requested. Run **Build BLS** manually on `main`, select **Publish a public GitHub release**, and supply release notes describing the changes and any installation or compatibility requirements. The workflow uses the mod version for the release title and tag. Choose a new version before publishing if the tag already exists.
+Only publish when explicitly requested. Run **Build BLS** manually on `main`, select **Publish a public GitHub release**, and supply release notes describing the changes and any installation or compatibility requirements. Increment only `BUILD_NUMBER` for subsequent releases. The release tag includes this number so clients can distinguish builds. Change `MOD_VERSION` only on explicit request.

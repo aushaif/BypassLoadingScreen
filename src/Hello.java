@@ -1,5 +1,6 @@
 package dev.aushaif.bls.mixin;
 
+import dev.aushaif.bls.UpdateVersion;
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
@@ -19,9 +20,22 @@ abstract class Hello {
     @Inject(method = "handleCustomPayload(Lnet/minecraft/network/protocol/common/ClientboundCustomPayloadPacket;)V",
             at = @At("HEAD"), cancellable = true)
     private void bls$announce(ClientboundCustomPayloadPacket packet, CallbackInfo ci) {
-        if (packet.payload() instanceof DiscardedPayload query && BLS_PRESENT.equals(query.id())) {
+        if (!(packet.payload() instanceof DiscardedPayload query)) return;
+        var listener = (ClientCommonPacketListenerImpl)(Object)this;
+        if (BLS_PRESENT.equals(query.id())) {
             ci.cancel();
-            ((ClientCommonPacketListenerImpl)(Object)this).send(new ServerboundCustomPayloadPacket(new DiscardedPayload(BLS_PRESENT)));
+            listener.send(new ServerboundCustomPayloadPacket(new DiscardedPayload(BLS_PRESENT)));
+            listener.send(new ServerboundCustomPayloadPacket(new DiscardedPayload(
+                    Identifier.fromNamespaceAndPath("bypassloadingscreen", "aware"))));
+            return;
+        }
+        String prefix = "bypassloadingscreen:check/";
+        String name = query.id().toString();
+        if (!name.startsWith(prefix)) return;
+        ci.cancel();
+        if (UpdateVersion.older("@MOD_VERSION@", name.substring(prefix.length()))) {
+            listener.send(new ServerboundCustomPayloadPacket(new DiscardedPayload(
+                    Identifier.fromNamespaceAndPath("bypassloadingscreen", "outdated"))));
         }
     }
 }

@@ -3,6 +3,7 @@ import os, json, re, subprocess, sys, zipfile, shutil
 from pathlib import Path
 
 MOD_VERSION = '1.0.0'
+BUILD_NUMBER = 2
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 home = Path.home()
@@ -28,7 +29,7 @@ mapping = {k:prefix+str(v) for d,prefix in [(classes,'class_'),(methods,'method_
 mapping.update(PackPromptStatus='class_9047',Callbacks='class_9042',IdAndPath='class_9043',id='comp_2154',path='comp_2155')
 
 def source(f,v):
-    s = f.read_text()
+    s = f.read_text().replace("@MOD_VERSION@", f"{MOD_VERSION}-build.{BUILD_NUMBER}")
     if v=='1.21.11' and f.stem=='Hello':
         s=s.replace('packet.payload()', 'packet.comp_1646()').replace('query.id()', 'query.comp_1678()')
     if v.startswith(('26.1','1.21')):

@@ -1,3 +1,4 @@
+import dev.aushaif.bls.UpdateVersion;
 import dev.aushaif.bls.PackState;
 import java.nio.file.Path;
 import java.util.*;
@@ -21,6 +22,14 @@ public class StateTest {
         return s;
     }
     public static void main(String[] args) {
+        assert UpdateVersion.older("1.0.0", "1.0.0-build.2");
+        assert !UpdateVersion.older("1.0.0-build.2", "1.0.0-build.2");
+        assert UpdateVersion.older("1.0.0-build.2", "1.0.0-build.10");
+        assert UpdateVersion.older("1.0.1", "1.0.2");
+        assert UpdateVersion.older("1.9.9", "1.10.0");
+        assert !UpdateVersion.older("1.0.1", "1.0.1");
+        assert !UpdateVersion.older("1.0.2", "1.0.1");
+        assert !UpdateVersion.older("1.0.1", "2.0.0-beta");
         if (!StateTest.class.desiredAssertionStatus()) throw new AssertionError("Run with -ea");
         var s = retained();
         for (int i=0; i<3; i++) {
