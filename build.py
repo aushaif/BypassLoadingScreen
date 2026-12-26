@@ -81,7 +81,10 @@ def build(v):
         path.write_text(source(f,v))
         files.append(path)
     subprocess.run(['javac','-proc:none','--release',str(java),'-classpath',os.pathsep.join(map(str,[*cp,extras])),'-d',dest,*files],check=True)
-    meta=dict(schemaVersion=1,id='bypassloadingscreen',version=MOD_VERSION,name='BypassLoadingScreen (BLS)',
+    icon = 'assets/bypassloadingscreen/icon.png'
+    (dest/icon).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT/'src/icon.png', dest/icon)
+    meta=dict(schemaVersion=1,icon=icon,id='bypassloadingscreen',version=MOD_VERSION,name='BypassLoadingScreen (BLS)',
               description='Reuse an approved server pack and show in-game reload progress.',environment='client',
               mixins=['bls.mixins.json'],depends=dict(minecraft='='+v,java='>='+str(java),fabricloader='>=0.19.5'))
     mix=dict(required=True,package='dev.aushaif.bls.mixin',compatibilityLevel='JAVA_'+str(java),
