@@ -15,7 +15,7 @@ public class Smoke {
             }
             System.out.println("PASS " + name);
         }
-        if (args[0].endsWith("ServerPackManager"))
+        if (args[1].endsWith("ServerPackManager"))
             Class.forName("checks.BatchTest", true, cl).getMethod("verify").invoke(null);
         System.exit(0);
     }

@@ -13,7 +13,7 @@ for v in sys.argv[1:] or versions:
         subprocess.run(['javac','-proc:none','-cp',paths+os.pathsep+str(jar),'-d',checks,'test/BatchTest.java'],check=True)
         with zipfile.ZipFile(base/'mods'/jar.name,'a') as mod:
             for file in checks.rglob('*.class'): mod.write(file,file.relative_to(checks).as_posix())
-    targets=['client.resources.server.ServerPackManager','client.Minecraft','client.gui.screens.LoadingOverlay','client.resources.server.DownloadedPackSource','client.MouseHandler','client.KeyboardHandler']
+    targets=['client.multiplayer.ClientCommonPacketListenerImpl','client.resources.server.ServerPackManager','client.Minecraft','client.gui.screens.LoadingOverlay','client.resources.server.DownloadedPackSource','client.MouseHandler','client.KeyboardHandler']
     if v=='1.21.11': targets=[mapping[t.split('.')[-1]] for t in targets]
     targets += ['class_412$1','class_1066$3'] if v=='1.21.11' else ['client.gui.screens.ConnectScreen$1','client.resources.server.DownloadedPackSource$3']
     with (base/'result.log').open('w') as log:

@@ -1,8 +1,10 @@
-# BypassLoadingScreen (BLS) 1.2.0
+# BypassLoadingScreen (BLS) 1.2.1
 
 Client-only Fabric mod for Minecraft Java Edition. Copy **one** `BLS-<version>.jar` (for example, `BLS-26.3.jar`) from the folder for your exact Minecraft version in `dist` into your instance's `mods` directory. Use Fabric Loader 0.19.5 or newer. Launch with Java 21 for 1.21.11 or Java 25 for 26.x. The server needs no BLS installation. Fabric API, Iris, Sodium and Distant Horizons are optional for BLS.
 
 ## How it works
+
+- Starting in 1.2.1, BLS replies to a server query on `bypassloadingscreen:present` with an empty message so HaggaMobs can skip its installation reminder.
 
 - The server offers the pack. Minecraft handles permission, downloads, verification and cache storage. BLS leaves those steps intact.
 - After a successful load of one or more server packs with valid SHA-1 hashes, BLS keeps the ordered stack active at the multiplayer menu. This can leave the server's fonts, sounds and textures visible there. Reconnecting to the same server address can reuse it when the order, UUIDs, SHA-1 hashes and Minecraft cache paths all match. The server still receives the success response.
