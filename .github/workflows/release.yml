@@ -1,14 +1,27 @@
-name: Build and release BLS
+name: Build BLS
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a public GitHub release
+        type: boolean
+        default: false
+      notes:
+        description: Release notes for the public GitHub release
+        type: string
+        required: false
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     env:
       MINECRAFT_DIR: /home/runner/work/_temp/minecraft
     steps:
@@ -21,8 +34,32 @@ jobs:
       - run: python3 build.py
       - run: python3 policy.py
       - run: python3 release.py
-      - name: Publish JARs
+      - id: version
+        run: python3 -c 'from build import MOD_VERSION; print("version=" + MOD_VERSION)' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BLS
+          path: build/release/
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BLS
+          path: jars
+      - name: Publish with release notes
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          NOTES: ${{ inputs.notes }}
         run: |
-          gh release create "build-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT" build/release/* --target "$GITHUB_SHA" --title "BLS build $GITHUB_RUN_NUMBER" --generate-notes
+          [[ "$NOTES" =~ [^[:space:]] ]] || { echo "Release notes are required"; exit 1; }
+          printf '%s\n' "$NOTES" > notes.md
+          gh release create "v$VERSION" jars/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "BLS $VERSION" --notes-file notes.md

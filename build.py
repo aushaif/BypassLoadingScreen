@@ -2,6 +2,7 @@
 import os, json, re, subprocess, sys, zipfile, shutil
 from pathlib import Path
 
+MOD_VERSION = '1.0.0'
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 home = Path.home()
@@ -80,7 +81,7 @@ def build(v):
         path.write_text(source(f,v))
         files.append(path)
     subprocess.run(['javac','-proc:none','--release',str(java),'-classpath',os.pathsep.join(map(str,[*cp,extras])),'-d',dest,*files],check=True)
-    meta=dict(schemaVersion=1,id='bypassloadingscreen',version='1.2.1+'+v,name='BypassLoadingScreen (BLS)',
+    meta=dict(schemaVersion=1,id='bypassloadingscreen',version=MOD_VERSION,name='BypassLoadingScreen (BLS)',
               description='Reuse an approved server pack and show in-game reload progress.',environment='client',
               mixins=['bls.mixins.json'],depends=dict(minecraft='='+v,java='>='+str(java),fabricloader='>=0.19.5'))
     mix=dict(required=True,package='dev.aushaif.bls.mixin',compatibilityLevel='JAVA_'+str(java),

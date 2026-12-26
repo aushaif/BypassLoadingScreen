@@ -1,10 +1,10 @@
-# BypassLoadingScreen (BLS) 1.2.1
+# BypassLoadingScreen (BLS) 1.0.0
 
 Client-only Fabric mod for Minecraft Java Edition. Copy **one** `BLS-<version>.jar` (for example, `BLS-26.3.jar`) from the folder for your exact Minecraft version in `dist` into your instance's `mods` directory. Use Fabric Loader 0.19.5 or newer. Launch with Java 21 for 1.21.11 or Java 25 for 26.x. The server needs no BLS installation. Fabric API, Iris, Sodium and Distant Horizons are optional for BLS.
 
 ## How it works
 
-- Starting in 1.2.1, BLS replies to a server query on `bypassloadingscreen:present` with an empty message so HaggaMobs can skip its installation reminder.
+- BLS replies to a server query on `bypassloadingscreen:present` with an empty message so HaggaMobs can skip its installation reminder.
 
 - The server offers the pack. Minecraft handles permission, downloads, verification and cache storage. BLS leaves those steps intact.
 - After a successful load of one or more server packs with valid SHA-1 hashes, BLS keeps the ordered stack active at the multiplayer menu. This can leave the server's fonts, sounds and textures visible there. Reconnecting to the same server address can reuse it when the order, UUIDs, SHA-1 hashes and Minecraft cache paths all match. The server still receives the success response.
@@ -60,3 +60,9 @@ python3 smoke.py 26.3
 Omit the version from build.py or smoke.py to build or check all six. policy.py tests retention and runs Minecraft's 26.3 server pack manager with simulated downloads and reloads. smoke.py uses isolated game directories under build/. Set MODS to comma-separated JAR name prefixes for additional local compatibility checks.
 
 Before public release, test joining, accepting, leaving, reconnecting, changing pack contents and declining on a live server. Check an in-world resource reload while moving with and without shaders.
+
+## Builds and releases
+
+Pushes to `main` build and test BLS without publishing a release. The Minecraft version stays in the filename and compatibility metadata. The mod version comes from `MOD_VERSION` in `build.py`.
+
+Only publish when explicitly requested. Run **Build BLS** manually on `main`, select **Publish a public GitHub release**, and supply release notes describing the changes and any installation or compatibility requirements. The workflow uses the mod version for the release title and tag. Choose a new version before publishing if the tag already exists.
