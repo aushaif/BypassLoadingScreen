@@ -1,6 +1,11 @@
 # BypassLoadingScreen (BLS) 1.0.0
 
-Client-only Fabric mod for Minecraft Java Edition. Copy **one** `BLS-<version>.jar` (for example, `BLS-26.3.jar`) from the folder for your exact Minecraft version in `dist` into your instance's `mods` directory. Use Fabric Loader 0.19.5 or newer. Launch with Java 21 for 1.21.11 or Java 25 for 26.x. The server needs no BLS installation. Fabric API, Iris, Sodium and Distant Horizons are optional for BLS.
+Choose the BLS JAR matching your Minecraft Java Edition version. Use Java 21 for 1.21.11 or Java 25 for 26.x. Pick one installation method for each launcher profile.
+
+- **Fabric Loader 0.19.5 or newer** — Put the JAR in the instance's `mods` folder. Fabric API, Iris, Sodium and Distant Horizons are optional.
+- **Standard Release or standalone OptiFine** — Starting with build 3, save the matching JAR as `BLS.jar` in the profile's game directory. Open the launcher's installation settings, select Edit → More Options and append `-javaagent:BLS.jar` to the existing JVM arguments. If the launcher uses a different working directory, use a quoted absolute argument such as `"-javaagent:C:\Minecraft\BLS.jar"`. Save and restart Minecraft. To uninstall, remove the argument before moving or deleting the JAR. Only use a trusted BLS download.
+
+A standard profile with the agent enabled runs BLS locally. A completely unmodified client can still accept and load the server pack with Minecraft's usual loading screen. Standalone checks cover stock 1.21.11 and 26.x plus OptiFine 1.21.11 J9 pre1 and 26.3 K3. These are headless checks. Other OptiFine builds and live rendering remain unverified.
 
 ## How it works
 

@@ -3,7 +3,7 @@ import os, json, re, subprocess, sys, zipfile, shutil
 from pathlib import Path
 
 MOD_VERSION = '1.0.0'
-BUILD_NUMBER = 2
+BUILD_NUMBER = 3
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 home = Path.home()
@@ -92,6 +92,8 @@ def build(v):
              client=['Packs','Client','Bar','Input','Join','DownloadToast','Batch','Hello'],injectors=dict(defaultRequire=1))
     for name,data in [('fabric.mod.json',meta),('bls.mixins.json',mix)]:
         (dest/name).write_text(json.dumps(data,indent=2))
+    from standalone import add_agent
+    add_agent(dest, cp, v)
     jar=ROOT/'dist'/v/f'BLS-{v}.jar'
     jar.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(jar,'w') as z:

@@ -12,8 +12,8 @@ public final class Options {
     private static final boolean BAR;
     public static final int WINDOW_MS;
     static {
-        var loader = FabricLoader.getInstance();
-        var file = loader.getConfigDir().resolve("bypassloadingscreen.properties");
+        var loader = Boolean.getBoolean("bls.standalone") ? null : FabricLoader.getInstance();
+        var file = (loader == null ? java.nio.file.Path.of("config") : loader.getConfigDir()).resolve("bypassloadingscreen.properties");
         var settings = new Properties();
         settings.setProperty("retainServerPack", "true");
         settings.setProperty("hideDownloadToast", "true");
@@ -23,6 +23,7 @@ public final class Options {
             if (Files.exists(file)) {
                 try (var in = Files.newInputStream(file)) { settings.load(in); }
             } else {
+                Files.createDirectories(file.getParent());
                 try (var out = Files.newOutputStream(file)) {
                     settings.store(out, "BypassLoadingScreen - restart Minecraft after changes");
                 }
@@ -39,7 +40,7 @@ public final class Options {
         }
         WINDOW_MS = window;
         KEEP = Boolean.parseBoolean(settings.getProperty("retainServerPack"));
-        BAR = Boolean.parseBoolean(settings.getProperty("compactReload")) && !loader.isModLoaded("rrls");
+        BAR = Boolean.parseBoolean(settings.getProperty("compactReload")) && (loader == null || !loader.isModLoaded("rrls"));
     }
 
     public interface Compact {
